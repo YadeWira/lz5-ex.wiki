@@ -1,0 +1,37 @@
+# FAQ
+
+**Why does `-0` compress better than `-1`, `-2` and `-3`?**
+`-1` to `-3` are the fast HC profiles: they are tuned to compress and decompress faster
+than `-0`, and pay for it in ratio. The levels form two families: `-1` to `-3` for speed,
+then `-0`, and from `-4` upward the ratio improves with every level. See
+[Compression levels](Compression-Levels).
+
+**Is lz5-ex the same as Lizard?**
+No. Lizard is the renamed successor of LZ5 with a different format and API. lz5-ex keeps
+LZ5's format and API. A `.lz5` file is not a Lizard file.
+
+**Can I replace LZ5 1.5.0 with lz5-ex without changing code?**
+Yes: same header names, same functions, same `liblz5.so.1`. Rebuild or relink, and that is
+all. The only visible differences are smaller output at levels 1-11 and the safety fixes.
+See [Compatibility](Compatibility).
+
+**Will my old `.lz5` files still open?**
+Yes, both ways: lz5-ex reads 1.5.0's files and 1.5.0 reads lz5-ex's.
+
+**How does it compare with LZ4 or zstd?**
+LZ5 sits between LZ4 and zstd. It compresses better than LZ4HC, and LZ4 decompresses
+about twice as fast. Against zstd at a similar ratio, lz5-ex decompresses faster (on the
+test machine, 1.2 GB/s at `-14` against 0.78 GB/s for zstd `-3`) but compresses much more
+slowly. See [Benchmarks](Benchmarks).
+
+**Which level should I use?**
+`-0` or `-4` for general use, `-9` to `-12` when you compress once and decompress often,
+`-15` only when memory (about 1.1 GB) and time are no concern.
+
+**Are there new features planned?**
+No. v1.5.1 was the one release with compression and speed work; later releases are
+maintenance: bug fixes, portability, and keeping compatibility with LZ5 1.5.0.
+
+**Where do I report a bug?**
+[GitHub issues](https://github.com/YadeWira/lz5-ex/issues). For a decoder or buffer issue,
+please include the input that triggers it.
