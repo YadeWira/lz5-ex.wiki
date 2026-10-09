@@ -7,7 +7,7 @@ frame formats unchanged.
 - **Drop-in.** Same `LZ5_*` symbols, same header names, same byte format. Streams written
   by lz5-ex decode with LZ5 1.5.0 and the other way round, at every level.
 - **Faster and smaller than LZ5 1.5.0 at every level** on the Silesia corpus:
-  decompression 22-86% faster, compression faster, output the same size or up to 2.5%
+  decompression 22-87% faster, compression 3-20% faster, output the same size or up to 2.5%
   smaller. See [Benchmarks](Benchmarks).
 - **Safer.** A set of buffer overruns and over-reads inherited from 1.5.0 is fixed and
   covered by tests. See [Safety fixes](Safety-Fixes).
@@ -27,6 +27,7 @@ the first lz5-ex release. Later releases are maintenance only.
 | [Safety fixes](Safety-Fixes) | the defects fixed in v1.5.1 and the tests that cover them |
 | [Testing](Testing) | the test suite, sanitizers, fuzzing, other architectures |
 | [FAQ](FAQ) | LZ5 vs Lizard, why `-0` beats `-3`, and similar questions |
+| [History](History) | where LZ5 comes from, the original introduction and 2015 benchmark |
 
 ## Licence
 

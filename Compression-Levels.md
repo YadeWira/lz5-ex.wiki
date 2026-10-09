@@ -8,15 +8,15 @@ is level 6 - only `LZ5_compress_default` gives you the `-0` of the command line.
 
 | Level | Parser | What it does | Silesia ratio | Encode | Decode |
 | --- | --- | --- | --- | --- | --- |
-| 0 | fast (`lz5.c`) | one hash probe per position, skips faster over incompressible data | 41.62% | 229 MB/s | 1067 MB/s |
-| 1 | `LZ5HC_fast` | accelerating step, 7-byte hash, 8K table | 53.42% | 562 MB/s | 1813 MB/s |
-| 2 | `LZ5HC_fast` | as 1, tuned for a better ratio | 48.54% | 437 MB/s | 1722 MB/s |
-| 3 | `LZ5HC_fast` | 6-byte hash, 16K table | 44.84% | 356 MB/s | 1511 MB/s |
-| 4 | `LZ5HC_price_fast` | price-based choice between a few candidates | 40.59% | 171 MB/s | 1255 MB/s |
-| 5 | `LZ5HC_price_fast` | as 4, larger hash table | 39.11% | 128 MB/s | 1138 MB/s |
-| 6-10 | `LZ5HC_lowest_price` | hash chains, lazy price-based parsing; deeper search per level | 37.05 - 33.45% | 48 - 18 MB/s | ~1200 MB/s |
-| 11-12 | `LZ5HC_optimal_price` | optimal parsing over hash-chain matches | 33.45 - 32.79% | 13 - 10 MB/s | ~1130 MB/s |
-| 13-15 | `LZ5HC_optimal_price_bt` | optimal parsing over a binary tree of matches | 32.12 - 30.95% | 6 - 2 MB/s | ~1220 MB/s |
+| 0 | fast (`lz5.c`) | one hash probe per position, skips faster over incompressible data | 41.62% | 234 MB/s | 1118 MB/s |
+| 1 | `LZ5HC_fast` | accelerating step, 7-byte hash, 8K table | 53.42% | 583 MB/s | 1868 MB/s |
+| 2 | `LZ5HC_fast` | as 1, tuned for a better ratio | 48.54% | 459 MB/s | 1761 MB/s |
+| 3 | `LZ5HC_fast` | 5-byte hash, 8K table (1.5.0's parameters) | 44.76% | 346 MB/s | 1527 MB/s |
+| 4 | `LZ5HC_price_fast` | price-based choice between a few candidates | 39.80% | 189 MB/s | 1257 MB/s |
+| 5 | `LZ5HC_price_fast` | as 4, larger hash table | 39.11% | 148 MB/s | 1186 MB/s |
+| 6-10 | `LZ5HC_lowest_price` | hash chains, lazy price-based parsing; deeper search per level | 37.05 - 33.45% | 55 - 21 MB/s | ~1260 MB/s |
+| 11-12 | `LZ5HC_optimal_price` | optimal parsing over hash-chain matches | 33.45 - 32.79% | 15 - 12 MB/s | ~1180 MB/s |
+| 13-15 | `LZ5HC_optimal_price_bt` | optimal parsing over a binary tree of matches | 32.12 - 30.95% | 7 - 2 MB/s | ~1300 MB/s |
 
 Ratio is compressed size as a percentage of the original (lower is better); speeds are
 single-thread lzbench figures from one machine (see [Benchmarks](Benchmarks)).
@@ -45,8 +45,8 @@ parameters are in `lib/lz5common.h` (`LZ5HC_defaultParameters`):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 13 | - | - | 4 | 7 | - | 32 KB |
 | 2 | 13 | - | - | 1 | 7 | - | 32 KB |
-| 3 | 14 | - | - | 1 | 6 | - | 64 KB |
-| 4 | 13 | 13 | 16 | 1 | 4 | - | 320 KB |
+| 3 | 13 | - | - | 1 | 5 | - | 32 KB |
+| 4 | 14 | 13 | 16 | 1 | 4 | - | 352 KB |
 | 5 | 16 | 13 | 16 | 1 | 4 | - | 544 KB |
 | 6 | 15 | 13 | 22 | 1 | 4 | - | 16 MB |
 | 7 | 17 | 13 | 22 | 1 | 4 | - | 17 MB |
@@ -72,4 +72,5 @@ the optimal parser stops looking further.
 
 Levels 0 and 12-15 write exactly what LZ5 1.5.0 writes. Levels 1-11 write different
 streams (the same size or smaller, and decodable by 1.5.0). If you store hashes of
-compressed output in tests, regenerate them when you switch from 1.5.0.
+compressed output in tests, regenerate them when you switch from 1.5.0. Within
+lz5-ex, 1.5.2 changed levels 3 and 4 (see [Benchmarks](Benchmarks) and `NEWS`).

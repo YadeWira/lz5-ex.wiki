@@ -8,6 +8,7 @@
 - [Safety fixes](Safety-Fixes)
 - [Testing](Testing)
 - [FAQ](FAQ)
+- [History](History)
 
 [Repository](https://github.com/YadeWira/lz5-ex) ·
 [Releases](https://github.com/YadeWira/lz5-ex/releases)

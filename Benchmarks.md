@@ -15,71 +15,77 @@ Sorted by ratio, best first.
 
 | Compressor name | Compression | Decompress. | Compr. size | Ratio |
 | --------------- | ----------- | ----------- | ----------- | ----- |
-| xz 5.8.4 -9            |      2.3 MB/s |    105.5 MB/s |    48795480 |  23.02 |
-| xz 5.8.4 -6            |      2.5 MB/s |    105.7 MB/s |    49408824 |  23.31 |
-| brotli 1.2.0 -11       |      0.5 MB/s |    328.6 MB/s |    50328370 |  23.75 |
-| zstd 1.5.7 -19         |      2.5 MB/s |    726.8 MB/s |    52891946 |  24.96 |
-| bzip2 1.0.8 -9         |     10.7 MB/s |     31.6 MB/s |    54506769 |  25.72 |
-| zstd 1.5.7 -9          |     48.9 MB/s |    793.4 MB/s |    59081628 |  27.88 |
-| brotli 1.2.0 -5        |     30.6 MB/s |    383.8 MB/s |    59553197 |  28.10 |
-| lz5-ex 1.5.1 -15       |      2.1 MB/s |   1222.7 MB/s |    65595195 |  30.95 |
-| lz5-ex 1.5.1 -14       |      4.2 MB/s |   1250.3 MB/s |    65938065 |  31.11 |
-| zstd 1.5.7 -3          |    155.9 MB/s |    777.6 MB/s |    66137723 |  31.21 |
-| zlib 1.3.2 -9          |     10.3 MB/s |    322.9 MB/s |    67643273 |  31.92 |
-| lz5-ex 1.5.1 -13       |      6.0 MB/s |   1219.0 MB/s |    68066924 |  32.12 |
-| lz5-ex 1.5.1 -12       |     10.1 MB/s |   1152.6 MB/s |    69498052 |  32.79 |
-| lz5-ex 1.5.1 -11       |     13.0 MB/s |   1117.7 MB/s |    70891340 |  33.45 |
-| lz5-ex 1.5.1 -10       |     17.7 MB/s |   1229.7 MB/s |    70898501 |  33.45 |
-| lz5-ex 1.5.1 -9        |     25.7 MB/s |   1229.0 MB/s |    72730525 |  34.32 |
-| zstd 1.5.7 -1          |    339.6 MB/s |   1142.8 MB/s |    73229468 |  34.55 |
-| lz5-ex 1.5.1 -8        |     39.2 MB/s |   1185.2 MB/s |    76188482 |  35.95 |
-| lz5-ex 1.5.1 -7        |     45.3 MB/s |   1196.5 MB/s |    76941338 |  36.30 |
-| lz4hc 1.10.0 -9        |     27.4 MB/s |   3353.3 MB/s |    77884211 |  36.75 |
-| lz5-ex 1.5.1 -6        |     47.8 MB/s |   1243.2 MB/s |    78524092 |  37.05 |
-| lz5-ex 1.5.1 -5        |    128.4 MB/s |   1137.5 MB/s |    82882713 |  39.11 |
-| lz5-ex 1.5.1 -4        |    170.7 MB/s |   1255.1 MB/s |    86018599 |  40.59 |
-| lz5-ex 1.5.1 -0        |    228.8 MB/s |   1067.4 MB/s |    88218423 |  41.62 |
-| lz5-ex 1.5.1 -3        |    356.2 MB/s |   1511.1 MB/s |    95027228 |  44.84 |
-| lizard 2.1 -20         |    304.7 MB/s |   1733.8 MB/s |    96927713 |  45.73 |
-| lz4 1.10.0             |    510.8 MB/s |   3410.7 MB/s |   100880147 |  47.60 |
-| lz5-ex 1.5.1 -2        |    436.9 MB/s |   1722.2 MB/s |   102870177 |  48.54 |
-| lz5-ex 1.5.1 -1        |    561.8 MB/s |   1812.9 MB/s |   113212615 |  53.42 |
+| xz 5.8.4 -9            |      2.6 MB/s |    113.9 MB/s |    48795480 |  23.02 |
+| xz 5.8.4 -6            |      3.0 MB/s |    114.5 MB/s |    49408824 |  23.31 |
+| brotli 1.2.0 -11       |      0.5 MB/s |    363.1 MB/s |    50328370 |  23.75 |
+| zstd 1.5.7 -19         |      2.8 MB/s |    759.4 MB/s |    52891946 |  24.96 |
+| bzip2 1.0.8 -9         |     11.1 MB/s |     31.8 MB/s |    54506769 |  25.72 |
+| zstd 1.5.7 -9          |     52.9 MB/s |    827.0 MB/s |    59081628 |  27.88 |
+| brotli 1.2.0 -5        |     32.4 MB/s |    404.1 MB/s |    59553197 |  28.10 |
+| lz5-ex 1.5.2-dev -15   |      2.2 MB/s |   1322.5 MB/s |    65595195 |  30.95 |
+| lz5-ex 1.5.2-dev -14   |      4.8 MB/s |   1308.2 MB/s |    65938065 |  31.11 |
+| zstd 1.5.7 -3          |    158.7 MB/s |    831.6 MB/s |    66137723 |  31.21 |
+| zlib 1.3.2 -9          |     11.1 MB/s |    337.3 MB/s |    67643273 |  31.92 |
+| lz5-ex 1.5.2-dev -13   |      6.8 MB/s |   1257.0 MB/s |    68066924 |  32.12 |
+| lz5-ex 1.5.2-dev -12   |     11.6 MB/s |   1195.1 MB/s |    69498052 |  32.79 |
+| lz5-ex 1.5.2-dev -11   |     15.1 MB/s |   1173.4 MB/s |    70891340 |  33.45 |
+| lz5-ex 1.5.2-dev -10   |     21.4 MB/s |   1276.3 MB/s |    70898501 |  33.45 |
+| lz5-ex 1.5.2-dev -9    |     28.6 MB/s |   1259.8 MB/s |    72730525 |  34.32 |
+| zstd 1.5.7 -1          |    354.0 MB/s |   1202.9 MB/s |    73229468 |  34.55 |
+| lz5-ex 1.5.2-dev -8    |     44.8 MB/s |   1230.3 MB/s |    76188482 |  35.95 |
+| lz5-ex 1.5.2-dev -7    |     48.7 MB/s |   1247.0 MB/s |    76941338 |  36.30 |
+| lz4hc 1.10.0 -9        |     29.7 MB/s |   3526.4 MB/s |    77884211 |  36.75 |
+| lz5-ex 1.5.2-dev -6    |     54.9 MB/s |   1293.7 MB/s |    78524092 |  37.05 |
+| lz5-ex 1.5.2-dev -5    |    148.2 MB/s |   1186.5 MB/s |    82882713 |  39.11 |
+| lz5-ex 1.5.2-dev -4    |    188.8 MB/s |   1256.9 MB/s |    84353607 |  39.80 |
+| lz5-ex 1.5.2-dev -0    |    234.4 MB/s |   1118.4 MB/s |    88218423 |  41.62 |
+| lz5-ex 1.5.2-dev -3    |    346.2 MB/s |   1527.5 MB/s |    94860714 |  44.76 |
+| lizard 2.1 -20         |    319.7 MB/s |   1798.6 MB/s |    96927713 |  45.73 |
+| lz4 1.10.0             |    547.7 MB/s |   3640.1 MB/s |   100880147 |  47.60 |
+| lz5-ex 1.5.2-dev -2    |    458.9 MB/s |   1760.8 MB/s |   102870177 |  48.54 |
+| lz5-ex 1.5.2-dev -1    |    583.5 MB/s |   1867.8 MB/s |   113212615 |  53.42 |
 
 ## lz5-ex against LZ5 1.5.0
 
 LZ5 1.5.0 (the upstream `v1.5` tag, unmodified) built into the same lzbench next to
-lz5-ex. The runs were interleaved (1.5.0, lz5-ex, 1.5.0, ...), three rounds each, so
-machine drift hits both; speeds are the median of the three, in MB/s. `Size` is how much
+lz5-ex. The runs were interleaved level by level (1.5.0 `-0`, lz5-ex `-0`, 1.5.0 `-1`,
+...), three rounds, so machine drift hits both; speeds are the median of the three, in
+MB/s. The figures are for the current `main` (1.5.2 in development), shown as
+`lz5-ex 1.5.2-dev` above. `Size` is how much
 smaller lz5-ex's output is; the unlabelled columns are the speed change, positive meaning
 lz5-ex is faster.
 
 | Level | Ratio 1.5.0 | Ratio lz5-ex | Size | Encode 1.5.0 | Encode lz5-ex | | Decode 1.5.0 | Decode lz5-ex | |
 | ----- | ----------- | ------------ | ---- | ------------ | ------------- | --- | ------------ | ------------- | --- |
-| `-0` | 41.62 | 41.62 | +0.0% |  213.5 |  221.4 | +3.7% |   612.5 |  1019.2 | +66% |
-| `-1` | 53.57 | 53.42 | -0.3% |  493.1 |  556.9 | +12.9% |  1454.1 |  1769.8 | +22% |
-| `-2` | 49.11 | 48.54 | -1.2% |  406.0 |  430.3 | +6.0% |  1334.8 |  1666.3 | +25% |
-| `-3` | 45.10 | 44.84 | -0.6% |  304.2 |  340.4 | +11.9% |  1141.1 |  1478.3 | +30% |
-| `-4` | 40.82 | 40.59 | -0.6% |  164.3 |  167.4 | +1.9% |   903.1 |  1242.6 | +38% |
-| `-5` | 39.85 | 39.11 | -1.9% |  117.1 |  125.7 | +7.4% |   725.2 |  1091.0 | +50% |
-| `-6` | 38.02 | 37.05 | -2.5% |   44.4 |   50.0 | +12.8% |   910.5 |  1206.8 | +33% |
-| `-7` | 37.21 | 36.30 | -2.4% |   40.2 |   44.6 | +10.9% |   826.2 |  1160.2 | +40% |
-| `-8` | 36.80 | 35.95 | -2.3% |   35.8 |   41.4 | +15.8% |   769.1 |  1149.1 | +49% |
-| `-9` | 35.03 | 34.32 | -2.0% |   22.8 |   25.8 | +13.5% |   728.8 |  1158.0 | +59% |
-| `-10` | 34.10 | 33.45 | -1.9% |   18.0 |   19.4 | +7.7% |   716.2 |  1158.7 | +62% |
-| `-11` | 33.53 | 33.45 | -0.2% |   13.4 |   13.9 | +3.9% |   699.5 |  1084.4 | +55% |
-| `-12` | 32.79 | 32.79 | +0.0% |   10.1 |   10.3 | +1.7% |   712.7 |  1087.3 | +53% |
-| `-13` | 32.12 | 32.12 | +0.0% |    5.7 |    6.0 | +5.7% |   677.2 |  1155.4 | +71% |
-| `-14` | 31.11 | 31.11 | +0.0% |    3.9 |    4.3 | +10.9% |   636.3 |  1170.0 | +84% |
-| `-15` | 30.95 | 30.95 | +0.0% |    1.8 |    2.0 | +11.5% |   643.5 |  1197.7 | +86% |
+| `-0` | 41.62 | 41.62 | +0.0% |  224.2 |  231.9 | +3.4% |   674.3 |  1103.1 | +64% |
+| `-1` | 53.57 | 53.42 | -0.3% |  518.4 |  590.2 | +13.9% |  1527.5 |  1866.4 | +22% |
+| `-2` | 49.11 | 48.54 | -1.2% |  421.7 |  442.6 | +5.0% |  1399.9 |  1743.2 | +25% |
+| `-3` | 45.10 | 44.76 | -0.7% |  318.1 |  343.8 | +8.1% |  1185.4 |  1517.9 | +28% |
+| `-4` | 40.82 | 39.80 | -2.5% |  174.6 |  187.1 | +7.2% |   966.4 |  1245.4 | +29% |
+| `-5` | 39.85 | 39.11 | -1.9% |  121.2 |  145.7 | +20.2% |   775.4 |  1173.8 | +51% |
+| `-6` | 38.02 | 37.05 | -2.5% |   49.1 |   55.0 | +12.1% |   952.5 |  1296.3 | +36% |
+| `-7` | 37.21 | 36.30 | -2.4% |   45.9 |   49.9 | +8.8% |   911.7 |  1260.8 | +38% |
+| `-8` | 36.80 | 35.95 | -2.3% |   41.6 |   45.2 | +8.8% |   836.1 |  1240.1 | +48% |
+| `-9` | 35.03 | 34.32 | -2.0% |   27.0 |   28.3 | +4.6% |   803.7 |  1237.9 | +54% |
+| `-10` | 34.10 | 33.45 | -1.9% |   19.9 |   21.1 | +5.9% |   766.4 |  1280.0 | +67% |
+| `-11` | 33.53 | 33.45 | -0.2% |   14.9 |   15.5 | +4.0% |   768.4 |  1190.4 | +55% |
+| `-12` | 32.79 | 32.79 | +0.0% |   11.2 |   11.7 | +4.8% |   766.1 |  1202.5 | +57% |
+| `-13` | 32.12 | 32.12 | +0.0% |    6.4 |    6.9 | +6.7% |   750.4 |  1260.2 | +68% |
+| `-14` | 31.11 | 31.11 | +0.0% |    4.5 |    4.8 | +5.8% |   710.4 |  1330.2 | +87% |
+| `-15` | 30.95 | 30.95 | +0.0% |    2.1 |    2.2 | +5.0% |   711.7 |  1330.3 | +87% |
 
 - At every level lz5-ex compresses at least as well, decompresses faster and compresses
   faster.
 - `-0` and `-12` to `-15` write the same bytes as 1.5.0; the gain there is pure speed.
-- The encode margins at `-0` (+3.7%), `-4` (+1.9%), `-11` (+3.9%) and `-12` (+1.7%) are
-  inside the noise of the machine; other runs of the same code measured them between
-  +4% and +6.5%. Treat them as "at least as fast", not as a firm percentage.
-- Decompression is 22-86% faster at every level: the decoder change benefits streams
+- The smallest encode margins are `-0` (+3.4%), `-11` (+4.0%), `-9` (+4.6%) and `-12`
+  (+4.8%). Of the 48 level-rounds, one came out below 1.5.0 (`-9`, -0.6%); single
+  rounds vary by a few percent, so read the margins as medians, not as exact figures.
+- Decompression is 22-87% faster at every level: the decoder change benefits streams
   written by 1.5.0 as well.
+- Silesia is not the only check. On a 210-file mixed corpus (audio, documents,
+  executables, images, music, text, random data; 212 MB) levels 1-11 are smaller than
+  1.5.0 in total as well. 1.5.1's `-3` and `-4` were not (+0.22% and +0.80%); 1.5.2
+  retunes both, and at `-4` no file of either corpus is larger than with 1.5.0.
 
 ## Where the speed comes from
 
@@ -88,7 +94,9 @@ lz5-ex is faster.
 - **Levels 1-3:** a new fast parser (accelerating step, every tested position indexed,
   cache-sized tables, no chain table), prefetching and compile-time specialisation.
 - **Levels 4-15:** parsers run on a local copy of their context and are specialised for
-  the parameters these levels use; the optimal parser computes the fixed part of a
+  the parameters these levels use (levels 4 and 5 get their own out-of-line copies with
+  the hash widths as constants); one cheap output bound per sequence replaces two exact
+  checks with divisions; the optimal parser computes the fixed part of a
   match's price once per match; no zeroing of chain tables that are written before they
   are read; huge pages for large tables.
 - **Level 0:** constant-step search chunks and cheaper output checks.
