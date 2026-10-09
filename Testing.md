@@ -38,7 +38,8 @@ See [Compatibility](Compatibility).
 The tests are plain C and need no special setup.
 
 - **32-bit x86:** build with `-m32`.
-- **ARM64:** v1.5.1 passes all five tests on AArch64 Linux. Cross-compile with
+- **ARM64:** v1.5.1 and v1.5.2 pass all five tests on AArch64 Linux, as well as the
+  LZ5 1.5.0 interop test. Cross-compile with
   `aarch64-linux-gnu-gcc -static` and run under `qemu-aarch64` or on real hardware.
   This is how the decoder offset defect in [Safety fixes](Safety-Fixes) was found.
 

@@ -12,8 +12,9 @@ frame formats unchanged.
 - **Safer.** A set of buffer overruns and over-reads inherited from 1.5.0 is fixed and
   covered by tests. See [Safety fixes](Safety-Fixes).
 
-Current release: **[v1.5.1](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.1)**,
-the first lz5-ex release. Later releases are maintenance only.
+Current release: **[v1.5.2](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.2)**
+(levels 2-4 retuned for mixed data, faster levels 4-5, tested on ARM64 and 32-bit x86).
+Later releases are maintenance only.
 
 ## Pages
 

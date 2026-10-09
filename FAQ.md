@@ -30,8 +30,8 @@ slowly. See [Benchmarks](Benchmarks).
 `-15` only when memory (about 1.1 GB) and time are no concern.
 
 **Are there new features planned?**
-No. v1.5.1 was the one release with compression and speed work; later releases are
-maintenance: bug fixes, portability, and keeping compatibility with LZ5 1.5.0.
+No. v1.5.1 brought the compression and speed work, and v1.5.2 fixed levels 2-4 on mixed
+data; later releases are maintenance: bug fixes, portability, and keeping compatibility with LZ5 1.5.0.
 
 **Where do I report a bug?**
 [GitHub issues](https://github.com/YadeWira/lz5-ex/issues). For a decoder or buffer issue,

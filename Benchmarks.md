@@ -22,36 +22,35 @@ Sorted by ratio, best first.
 | bzip2 1.0.8 -9         |     11.1 MB/s |     31.8 MB/s |    54506769 |  25.72 |
 | zstd 1.5.7 -9          |     52.9 MB/s |    827.0 MB/s |    59081628 |  27.88 |
 | brotli 1.2.0 -5        |     32.4 MB/s |    404.1 MB/s |    59553197 |  28.10 |
-| lz5-ex 1.5.2-dev -15   |      2.2 MB/s |   1322.5 MB/s |    65595195 |  30.95 |
-| lz5-ex 1.5.2-dev -14   |      4.8 MB/s |   1308.2 MB/s |    65938065 |  31.11 |
+| lz5-ex 1.5.2 -15       |      2.2 MB/s |   1322.5 MB/s |    65595195 |  30.95 |
+| lz5-ex 1.5.2 -14       |      4.8 MB/s |   1308.2 MB/s |    65938065 |  31.11 |
 | zstd 1.5.7 -3          |    158.7 MB/s |    831.6 MB/s |    66137723 |  31.21 |
 | zlib 1.3.2 -9          |     11.1 MB/s |    337.3 MB/s |    67643273 |  31.92 |
-| lz5-ex 1.5.2-dev -13   |      6.8 MB/s |   1257.0 MB/s |    68066924 |  32.12 |
-| lz5-ex 1.5.2-dev -12   |     11.6 MB/s |   1195.1 MB/s |    69498052 |  32.79 |
-| lz5-ex 1.5.2-dev -11   |     15.1 MB/s |   1173.4 MB/s |    70891340 |  33.45 |
-| lz5-ex 1.5.2-dev -10   |     21.4 MB/s |   1276.3 MB/s |    70898501 |  33.45 |
-| lz5-ex 1.5.2-dev -9    |     28.6 MB/s |   1259.8 MB/s |    72730525 |  34.32 |
+| lz5-ex 1.5.2 -13       |      6.8 MB/s |   1257.0 MB/s |    68066924 |  32.12 |
+| lz5-ex 1.5.2 -12       |     11.6 MB/s |   1195.1 MB/s |    69498052 |  32.79 |
+| lz5-ex 1.5.2 -11       |     15.1 MB/s |   1173.4 MB/s |    70891340 |  33.45 |
+| lz5-ex 1.5.2 -10       |     21.4 MB/s |   1276.3 MB/s |    70898501 |  33.45 |
+| lz5-ex 1.5.2 -9        |     28.6 MB/s |   1259.8 MB/s |    72730525 |  34.32 |
 | zstd 1.5.7 -1          |    354.0 MB/s |   1202.9 MB/s |    73229468 |  34.55 |
-| lz5-ex 1.5.2-dev -8    |     44.8 MB/s |   1230.3 MB/s |    76188482 |  35.95 |
-| lz5-ex 1.5.2-dev -7    |     48.7 MB/s |   1247.0 MB/s |    76941338 |  36.30 |
+| lz5-ex 1.5.2 -8        |     44.8 MB/s |   1230.3 MB/s |    76188482 |  35.95 |
+| lz5-ex 1.5.2 -7        |     48.7 MB/s |   1247.0 MB/s |    76941338 |  36.30 |
 | lz4hc 1.10.0 -9        |     29.7 MB/s |   3526.4 MB/s |    77884211 |  36.75 |
-| lz5-ex 1.5.2-dev -6    |     54.9 MB/s |   1293.7 MB/s |    78524092 |  37.05 |
-| lz5-ex 1.5.2-dev -5    |    148.2 MB/s |   1186.5 MB/s |    82882713 |  39.11 |
-| lz5-ex 1.5.2-dev -4    |    188.8 MB/s |   1256.9 MB/s |    84353607 |  39.80 |
-| lz5-ex 1.5.2-dev -0    |    234.4 MB/s |   1118.4 MB/s |    88218423 |  41.62 |
-| lz5-ex 1.5.2-dev -3    |    346.2 MB/s |   1527.5 MB/s |    94860714 |  44.76 |
+| lz5-ex 1.5.2 -6        |     54.9 MB/s |   1293.7 MB/s |    78524092 |  37.05 |
+| lz5-ex 1.5.2 -5        |    148.2 MB/s |   1186.5 MB/s |    82882713 |  39.11 |
+| lz5-ex 1.5.2 -4        |    188.8 MB/s |   1256.9 MB/s |    84353607 |  39.80 |
+| lz5-ex 1.5.2 -0        |    234.4 MB/s |   1118.4 MB/s |    88218423 |  41.62 |
+| lz5-ex 1.5.2 -3        |    346.2 MB/s |   1527.5 MB/s |    94860714 |  44.76 |
 | lizard 2.1 -20         |    319.7 MB/s |   1798.6 MB/s |    96927713 |  45.73 |
 | lz4 1.10.0             |    547.7 MB/s |   3640.1 MB/s |   100880147 |  47.60 |
-| lz5-ex 1.5.2-dev -2    |    454.0 MB/s |   1580.8 MB/s |   102346914 |  48.29 |
-| lz5-ex 1.5.2-dev -1    |    583.5 MB/s |   1867.8 MB/s |   113212615 |  53.42 |
+| lz5-ex 1.5.2 -2        |    454.0 MB/s |   1580.8 MB/s |   102346914 |  48.29 |
+| lz5-ex 1.5.2 -1        |    583.5 MB/s |   1867.8 MB/s |   113212615 |  53.42 |
 
 ## lz5-ex against LZ5 1.5.0
 
 LZ5 1.5.0 (the upstream `v1.5` tag, unmodified) built into the same lzbench next to
 lz5-ex. The runs were interleaved level by level (1.5.0 `-0`, lz5-ex `-0`, 1.5.0 `-1`,
 ...), three rounds, so machine drift hits both; speeds are the median of the three, in
-MB/s. The figures are for the current `main` (1.5.2 in development), shown as
-`lz5-ex 1.5.2-dev` above. `Size` is how much
+MB/s. The figures are for lz5-ex 1.5.2. `Size` is how much
 smaller lz5-ex's output is; the unlabelled columns are the speed change, positive meaning
 lz5-ex is faster.
 
