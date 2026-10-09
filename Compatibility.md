@@ -17,7 +17,8 @@ with LZ5 1.5.0.** Compatibility means interoperability, not identical bytes.
 
 - **The compressed bytes.** A better parser is allowed to choose different matches.
   In v1.5.1, levels 0 and 12-15 write byte for byte what 1.5.0 writes; levels 1-11
-  write different streams, of the same size or smaller.
+  write different streams: smaller over a corpus, though a single file can come out a
+  few percent larger.
   Do not compare compressed output against stored hashes across versions; compare the
   decompressed data.
 - **Behaviour on bad input or too small buffers**: where 1.5.0 wrote out of bounds or read

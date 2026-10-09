@@ -12,7 +12,8 @@ LZ5's format and API. A `.lz5` file is not a Lizard file.
 
 **Can I replace LZ5 1.5.0 with lz5-ex without changing code?**
 Yes: same header names, same functions, same `liblz5.so.1`. Rebuild or relink, and that is
-all. The only visible differences are smaller output at levels 1-11 and the safety fixes.
+all. The only visible differences are different (smaller on the whole) output at levels 1-11
+and the safety fixes.
 See [Compatibility](Compatibility).
 
 **Will my old `.lz5` files still open?**

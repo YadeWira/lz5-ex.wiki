@@ -42,7 +42,7 @@ Sorted by ratio, best first.
 | lz5-ex 1.5.2-dev -3    |    346.2 MB/s |   1527.5 MB/s |    94860714 |  44.76 |
 | lizard 2.1 -20         |    319.7 MB/s |   1798.6 MB/s |    96927713 |  45.73 |
 | lz4 1.10.0             |    547.7 MB/s |   3640.1 MB/s |   100880147 |  47.60 |
-| lz5-ex 1.5.2-dev -2    |    458.9 MB/s |   1760.8 MB/s |   102870177 |  48.54 |
+| lz5-ex 1.5.2-dev -2    |    454.0 MB/s |   1580.8 MB/s |   102346914 |  48.29 |
 | lz5-ex 1.5.2-dev -1    |    583.5 MB/s |   1867.8 MB/s |   113212615 |  53.42 |
 
 ## lz5-ex against LZ5 1.5.0
@@ -59,7 +59,7 @@ lz5-ex is faster.
 | ----- | ----------- | ------------ | ---- | ------------ | ------------- | --- | ------------ | ------------- | --- |
 | `-0` | 41.62 | 41.62 | +0.0% |  224.2 |  231.9 | +3.4% |   674.3 |  1103.1 | +64% |
 | `-1` | 53.57 | 53.42 | -0.3% |  518.4 |  590.2 | +13.9% |  1527.5 |  1866.4 | +22% |
-| `-2` | 49.11 | 48.54 | -1.2% |  421.7 |  442.6 | +5.0% |  1399.9 |  1743.2 | +25% |
+| `-2` | 49.11 | 48.29 | -1.7% |  404.0 |  448.3 | +11.0% |  1357.6 |  1567.4 | +15% |
 | `-3` | 45.10 | 44.76 | -0.7% |  318.1 |  343.8 | +8.1% |  1185.4 |  1517.9 | +28% |
 | `-4` | 40.82 | 39.80 | -2.5% |  174.6 |  187.1 | +7.2% |   966.4 |  1245.4 | +29% |
 | `-5` | 39.85 | 39.11 | -1.9% |  121.2 |  145.7 | +20.2% |   775.4 |  1173.8 | +51% |
@@ -74,18 +74,20 @@ lz5-ex is faster.
 | `-14` | 31.11 | 31.11 | +0.0% |    4.5 |    4.8 | +5.8% |   710.4 |  1330.2 | +87% |
 | `-15` | 30.95 | 30.95 | +0.0% |    2.1 |    2.2 | +5.0% |   711.7 |  1330.3 | +87% |
 
-- At every level lz5-ex compresses at least as well, decompresses faster and compresses
-  faster.
+- At every level lz5-ex compresses at least as well over the corpus, decompresses faster
+  and compresses faster.
 - `-0` and `-12` to `-15` write the same bytes as 1.5.0; the gain there is pure speed.
 - The smallest encode margins are `-0` (+3.4%), `-11` (+4.0%), `-9` (+4.6%) and `-12`
   (+4.8%). Of the 48 level-rounds, one came out below 1.5.0 (`-9`, -0.6%); single
   rounds vary by a few percent, so read the margins as medians, not as exact figures.
-- Decompression is 22-87% faster at every level: the decoder change benefits streams
+- Decompression is 15-87% faster at every level: the decoder change benefits streams
   written by 1.5.0 as well.
 - Silesia is not the only check. On a 210-file mixed corpus (audio, documents,
   executables, images, music, text, random data; 212 MB) levels 1-11 are smaller than
   1.5.0 in total as well. 1.5.1's `-3` and `-4` were not (+0.22% and +0.80%); 1.5.2
-  retunes both, and at `-4` no file of either corpus is larger than with 1.5.0.
+  retunes both, and at `-4` no file of either corpus is larger than with 1.5.0. 1.5.2
+  also puts `-2` back on 1.5.0's parameters: 1.5.1's row was smaller in total but made
+  73 of the 210 files larger than 1.5.0 (up to +9.0%); now 55 are (up to +2.7%).
 
 ## Where the speed comes from
 

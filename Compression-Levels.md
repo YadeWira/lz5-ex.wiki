@@ -10,7 +10,7 @@ is level 6 - only `LZ5_compress_default` gives you the `-0` of the command line.
 | --- | --- | --- | --- | --- | --- |
 | 0 | fast (`lz5.c`) | one hash probe per position, skips faster over incompressible data | 41.62% | 234 MB/s | 1118 MB/s |
 | 1 | `LZ5HC_fast` | accelerating step, 7-byte hash, 8K table | 53.42% | 583 MB/s | 1868 MB/s |
-| 2 | `LZ5HC_fast` | as 1, tuned for a better ratio | 48.54% | 459 MB/s | 1761 MB/s |
+| 2 | `LZ5HC_fast` | step 2, 6-byte hash, 8K table (1.5.0's parameters) | 48.29% | 454 MB/s | 1581 MB/s |
 | 3 | `LZ5HC_fast` | 5-byte hash, 8K table (1.5.0's parameters) | 44.76% | 346 MB/s | 1527 MB/s |
 | 4 | `LZ5HC_price_fast` | price-based choice between a few candidates | 39.80% | 189 MB/s | 1257 MB/s |
 | 5 | `LZ5HC_price_fast` | as 4, larger hash table | 39.11% | 148 MB/s | 1186 MB/s |
@@ -44,7 +44,7 @@ parameters are in `lib/lz5common.h` (`LZ5HC_defaultParameters`):
 | Level | hashLog | hashLog3 | chain/tree log | searchNum | searchLength | sufficientLength | Tables (approx.) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 13 | - | - | 4 | 7 | - | 32 KB |
-| 2 | 13 | - | - | 1 | 7 | - | 32 KB |
+| 2 | 13 | - | - | 2 | 6 | - | 32 KB |
 | 3 | 13 | - | - | 1 | 5 | - | 32 KB |
 | 4 | 14 | 13 | 16 | 1 | 4 | - | 352 KB |
 | 5 | 16 | 13 | 16 | 1 | 4 | - | 544 KB |
@@ -71,6 +71,7 @@ the optimal parser stops looking further.
 ## Output stability
 
 Levels 0 and 12-15 write exactly what LZ5 1.5.0 writes. Levels 1-11 write different
-streams (the same size or smaller, and decodable by 1.5.0). If you store hashes of
+streams, decodable by 1.5.0 and smaller over a corpus, though a single file can come
+out a few percent larger. If you store hashes of
 compressed output in tests, regenerate them when you switch from 1.5.0. Within
-lz5-ex, 1.5.2 changed levels 3 and 4 (see [Benchmarks](Benchmarks) and `NEWS`).
+lz5-ex, 1.5.2 changed levels 2, 3 and 4 (see [Benchmarks](Benchmarks) and `NEWS`).
