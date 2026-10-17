@@ -42,6 +42,8 @@ The tests are plain C and need no special setup.
   LZ5 1.5.0 interop test. Cross-compile with
   `aarch64-linux-gnu-gcc -static` and run under `qemu-aarch64` or on real hardware.
   This is how the decoder offset defect in [Safety fixes](Safety-Fixes) was found.
+- **macOS:** CI runs the five tests, the LZ5 1.5.0 interop test and an ASan+UBSan
+  build on Apple Silicon (`macos-latest`) and Intel (`macos-15-intel`).
 
 ```sh
 L=lib; for t in test_hc_tables test_stream test_decode_fuzz test_bound test_destsize; do
