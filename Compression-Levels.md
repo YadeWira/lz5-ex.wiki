@@ -6,9 +6,9 @@ Level `0` is the plain fast compressor in `lz5.c` (`LZ5_compress_default`,
 values behave like 15. Passing level `0` to an HC function selects the HC default, which
 is level 6 - only `LZ5_compress_default` gives you the `-0` of the command line.
 
-| Level | Parser | What it does | Silesia ratio | Encode | Decode |
-| --- | --- | --- | --- | --- | --- |
-| 0 | fast (`lz5.c`) | one hash probe per position, skips faster over incompressible data | 41.62% | 234 MB/s | 1118 MB/s |
+| Level | Parser | What it does | Size on Silesia | Compression | Decompression |
+| :-- | :-- | :-- | --: | --: | --: |
+| 0 (default) | fast (`lz5.c`) | one hash probe per position, skips faster over incompressible data | 41.62% | 234 MB/s | 1118 MB/s |
 | 1 | `LZ5HC_fast` | accelerating step, 7-byte hash, 8K table | 53.42% | 583 MB/s | 1868 MB/s |
 | 2 | `LZ5HC_fast` | step 2, 6-byte hash, 8K table (1.5.0's parameters) | 48.29% | 454 MB/s | 1581 MB/s |
 | 3 | `LZ5HC_fast` | 5-byte hash, 8K table (1.5.0's parameters) | 44.76% | 346 MB/s | 1527 MB/s |
@@ -18,8 +18,9 @@ is level 6 - only `LZ5_compress_default` gives you the `-0` of the command line.
 | 11-12 | `LZ5HC_optimal_price` | optimal parsing over hash-chain matches | 33.45 - 32.79% | 15 - 12 MB/s | ~1180 MB/s |
 | 13-15 | `LZ5HC_optimal_price_bt` | optimal parsing over a binary tree of matches | 32.12 - 30.95% | 7 - 2 MB/s | ~1300 MB/s |
 
-Ratio is compressed size as a percentage of the original (lower is better); speeds are
-single-thread lzbench figures from one machine (see [Benchmarks](Benchmarks)).
+**Size** is the compressed size as a percentage of the original (lower is better);
+speeds are MB of original data per second, single-thread lzbench figures from one
+machine (higher is better; see [Benchmarks](Benchmarks)).
 
 ## Picking a level
 
