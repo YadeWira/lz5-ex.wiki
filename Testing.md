@@ -15,6 +15,18 @@ make -C tests test
 All buffers are allocated at their exact size with canary bytes after them, so an
 overrun shows up even without a sanitizer.
 
+## Command line options
+
+`tests/test_cli.sh [path-to-lz5]` runs every option of the program and checks the exit
+code, the round trip, the frame header bytes or the files left behind: all levels, `-z -d
+-t -c -f -k -v -q -m -B# -b -i# -p`, the long forms, `--[no-]frame-crc`,
+`--[no-]content-size`, `--[no-]sparse`, the overwrite question, `stdin`/`stdout`/`null`,
+grouped options and, on Linux, the console guard. It needs only bash, so CI runs it on
+Linux, macOS and Windows (Git Bash), and the release workflow runs it on every binary.
+LZ5 1.5.0 fails 4 of its checks (`-t` accepting non-lz5 files, the `null` output); and
+the Windows x64 build of 1.5.0 fails the stored-block round trips with current MSVC.
+See NEWS for v1.5.3.
+
 ## With sanitizers
 
 ```sh

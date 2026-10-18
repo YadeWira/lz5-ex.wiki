@@ -1,5 +1,18 @@
 # Getting started
 
+## Download a binary
+
+From v1.5.3 on, every release has the `lz5` program ready to run, built and checked by
+CI (`.github/workflows/release.yml`), with a `SHA256SUMS` file:
+
+| System | Archive |
+|---|---|
+| Linux x86_64, i386, arm64 (static) | `lz5-ex-<version>-linux-<arch>.tar.gz` |
+| macOS Apple Silicon (11+), Intel (10.13+) | `lz5-ex-<version>-macos-<arch>.tar.gz` |
+| Windows x64, x86 (no runtime needed) | `lz5-ex-<version>-windows-<arch>.zip` |
+
+Each binary passes `tests/test_cli.sh` on its own system before it is attached.
+
 ## Build
 
 Any C compiler with C99 support (gcc, clang, MSVC 2010+). On Linux, BSD or macOS:
