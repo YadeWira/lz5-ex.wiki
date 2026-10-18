@@ -149,6 +149,6 @@ cc -O2 -Ilz5-ex/lib example.c lz5-ex/lib/lz5.c lz5-ex/lib/lz5hc.c -o example
 
 ## Version
 
-`LZ5_VERSION` is `"v1.5.2"`, `LZ5_VERSION_NUMBER` is 10502, and `LZ5_versionNumber()`
+`LZ5_VERSION` is `"v1.5.3"`, `LZ5_VERSION_NUMBER` is 10503, and `LZ5_versionNumber()`
 returns the number the library was built with. The shared library is `liblz5.so.1`, as
 in LZ5 1.5.0.
