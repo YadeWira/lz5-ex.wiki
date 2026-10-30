@@ -31,7 +31,7 @@ slowly. See [Benchmarks](Benchmarks).
 
 **Are there new features planned?**
 No. v1.5.1 brought the compression and speed work, and v1.5.2 fixed levels 2-4 on mixed
-data; v1.5.3 and later releases are maintenance: bug fixes, portability, and keeping compatibility with LZ5 1.5.0.
+data; v1.5.3, v1.5.4 and later releases are maintenance: bug fixes, portability, and keeping compatibility with LZ5 1.5.0.
 
 **Where do I report a bug?**
 [GitHub issues](https://github.com/YadeWira/lz5-ex/issues). For a decoder or buffer issue,

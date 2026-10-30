@@ -27,6 +27,13 @@ LZ5 1.5.0 fails 4 of its checks (`-t` accepting non-lz5 files, the `null` output
 the Windows x64 build of 1.5.0 fails the stored-block round trips with current MSVC.
 See NEWS for v1.5.3.
 
+## Fuzzing
+
+The v1.5.4 fixes came from libFuzzer harnesses run with ASan and UBSan: the block and
+frame decoders on arbitrary input, and round trips through every compression API, level
+and frame preference, including a frame context reused across inputs.
+`tests/test_frame_ctx` keeps the context-reuse case in the regular test suite.
+
 ## With sanitizers
 
 ```sh

@@ -12,9 +12,10 @@ frame formats unchanged.
 - **Safer.** A set of buffer overruns and over-reads inherited from 1.5.0 is fixed and
   covered by tests. See [Safety fixes](Safety-Fixes).
 
-Current release: **[v1.5.3](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.3)**
-(fixes for the Windows x64 build, `lz5 -t` and the `null` output; ready-made binaries for
-Linux, macOS and Windows). v1.5.2 retuned levels 2-4 for mixed data.
+Current release: **[v1.5.4](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.4)**
+(fixes found by fuzzing: reused `LZ5F` compression contexts, `lz5 -m`/`-b` without files,
+skippable frames from a pipe; ready-made binaries for Linux, macOS and Windows).
+v1.5.2 retuned levels 2-4 for mixed data.
 Later releases are maintenance only.
 
 ## Pages
