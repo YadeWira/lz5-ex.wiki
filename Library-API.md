@@ -27,7 +27,7 @@ All return the compressed size, or 0 if the output did not fit in `maxDstSize`.
 
 - **With `maxDstSize >= LZ5_compressBound(srcSize)` compression always succeeds**, at
   every level. In 1.5.0 this promise was broken for some data at levels 9-13; lz5-ex
-  stores a block that would not fit as literals instead (see [Safety fixes](Safety-Fixes)).
+  stores a block that would not fit as literals instead (see [Safety and robustness](Safety-and-robustness)).
 - With a smaller `maxDstSize` the result may be 0, but nothing is ever written past
   `maxDstSize`.
 - `acceleration` > 1 trades ratio for speed at level 0 (1 = default).

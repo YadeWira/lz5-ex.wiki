@@ -1,14 +1,20 @@
 **[Home](Home)**
 
-- [Getting started](Getting-Started)
+- [Installing](Installing)
+- [Using lz5](Using-lz5)
 - [Compression levels](Compression-Levels)
-- [Library API](Library-API)
-- [Compatibility](Compatibility)
+- [Compatibility and format](Compatibility-and-format)
 - [Benchmarks](Benchmarks)
-- [Safety fixes](Safety-Fixes)
+- [Safety and robustness](Safety-and-robustness)
+- [Library API](Library-API)
+- [Platforms](Platforms)
+- [Building](Building)
 - [Testing](Testing)
+- [Source layout](Source-layout)
+- [Releases](Releases)
 - [FAQ](FAQ)
-- [History](History)
+
+Optional: [History](History)
 
 [Repository](https://github.com/YadeWira/lz5-ex) ·
 [Releases](https://github.com/YadeWira/lz5-ex/releases)

@@ -3,7 +3,7 @@
 lz5-ex continues LZ5 1.5. LZ5 was written by Przemysław Skibiński as a modification of
 Yann Collet's LZ4; upstream later renamed and continued it as
 [Lizard](https://github.com/inikep/lizard) with a different format. lz5-ex keeps the LZ5
-1.5 format and API (see [Compatibility](Compatibility)).
+1.5 format and API (see [Compatibility and format](Compatibility-and-format)).
 
 ## The original LZ5 introduction
 

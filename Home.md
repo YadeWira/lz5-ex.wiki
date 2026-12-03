@@ -2,36 +2,56 @@
 
 **lz5-ex** is the extended line of [LZ5](https://github.com/inikep/lz5): the LZ5 1.5.x
 code base, kept alive and made faster, with the original API and the original block and
-frame formats unchanged.
+frame formats unchanged. Lossless.
 
-- **Drop-in.** Same `LZ5_*` symbols, same header names, same byte format. Streams written
-  by lz5-ex decode with LZ5 1.5.0 and the other way round, at every level.
-- **Faster and smaller than LZ5 1.5.0 at every level** on the Silesia corpus:
-  decompression 15-87% faster, compression 3-20% faster, output the same size or up to 2.5%
-  smaller. See [Benchmarks](Benchmarks).
-- **Safer.** A set of buffer overruns and over-reads inherited from 1.5.0 is fixed and
-  covered by tests. See [Safety fixes](Safety-Fixes).
+```sh
+lz5 -9 file            # -> file.lz5
+lz5 -d file.lz5        # -> file
+```
 
-Current release: **[v1.5.4](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.4)**
-(fixes found by fuzzing: reused `LZ5F` compression contexts, `lz5 -m`/`-b` without files,
-skippable frames from a pipe; ready-made binaries for Linux, macOS and Windows).
-v1.5.2 retuned levels 2-4 for mixed data.
-Later releases are maintenance only.
+On Silesia (211,938,580 bytes) lz5-ex 1.5.5 writes the same size or smaller than LZ5 1.5.0
+at every level, up to 2.5% smaller (`-4`/`-6`), and is faster: compression 3-21% faster,
+decompression 17-90% faster depending on the level. `-0` reaches 235 MB/s compressing and
+1125 MB/s decompressing at 41.62% of the original size.
+
+**Compatibility.** Same `LZ5_*` functions, headers and `liblz5.so.1` as LZ5 1.5.0; streams
+interchange in both directions. **Every stream any version of lz5-ex wrote still decodes.**
+
+**Integrity.** Frames carry a checksum by default (`-t` and `-d` verify it), the decoder
+never trusts a length or a match offset, and file writes are atomic: an interrupted run
+leaves at most a temporary file, never a truncated `.lz5`.
 
 ## Pages
 
 | Page | What it covers |
 | --- | --- |
-| [Getting started](Getting-Started) | build, install, the `lz5` command line |
+| [Installing](Installing) | release archives, `SHA256SUMS`, macOS quarantine |
+| [Using lz5](Using-lz5) | every command and option, pipes, exit codes |
 | [Compression levels](Compression-Levels) | what `-0` to `-15` do, parsers, memory, which to pick |
-| [Library API](Library-API) | block, HC, streaming and frame functions, with an example |
-| [Compatibility with LZ5 1.5.0](Compatibility) | what "compatible" means here and how it is tested |
+| [Compatibility and format](Compatibility-and-format) | what "compatible" means, the formats, limits, how it is tested |
 | [Benchmarks](Benchmarks) | Silesia results, the comparison with 1.5.0, how to reproduce |
-| [Safety fixes](Safety-Fixes) | the defects fixed in v1.5.1 and the tests that cover them |
-| [Testing](Testing) | the test suite, sanitizers, fuzzing, other architectures |
-| [FAQ](FAQ) | LZ5 vs Lizard, why `-0` beats `-3`, and similar questions |
-| [History](History) | where LZ5 comes from, the original introduction and 2015 benchmark |
+| [Safety and robustness](Safety-and-robustness) | fixed defects, damaged input, atomic writes, what it does not do |
+| [Library API](Library-API) | block, HC, streaming and frame functions, with an example |
+| [Platforms](Platforms) | supported systems, CI and what it checks |
+| [Building](Building) | build, install, cross-compile |
+| [Testing](Testing) | the suites, the fuzzer and what counts as passed |
+| [Source layout](Source-layout) | what each file and folder does |
+| [Releases](Releases) | version, date, what changed, format compatibility |
+| [FAQ](FAQ) | common questions and where to report a bug |
+| [History](History) | the original LZ5 introduction and its 2015 benchmark (optional) |
 
-## Licence
+## The c-ex family
 
-The library (`lib/`) is BSD 2-clause; the command line tools (`programs/`) are GPLv2.
+| Project | What it is |
+| --- | --- |
+| [bcm-ex](https://github.com/YadeWira/bcm-ex) | BWT compressor, read of BCM 1.x, two new models |
+| [heatshrink-ex](https://github.com/YadeWira/heatshrink-ex) | tiny LZSS codec for embedded systems |
+| [lizard-ex](https://github.com/YadeWira/lizard-ex) | LZ5's successor format, kept and extended |
+| **lz5-ex** | LZ5 1.5.x format and API, kept and made faster |
+| [lzham-ex](https://github.com/YadeWira/lzham-ex) | LZHAM codec and its test tools |
+| [lzfse-ex](https://github.com/YadeWira/lzfse-ex) | Apple's LZFSE, kept and extended |
+| [ultra-fast-lzma2](https://github.com/YadeWira/ultra-fast-lzma2) | fast LZMA2 library |
+| [FreeArc-ex](https://github.com/YadeWira/FreeArc-ex) | FreeArc archiver |
+
+The shared command line is described in the family standard; lz5-ex adopts it from the
+next version, keeping every existing flag and exit code.

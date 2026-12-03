@@ -50,7 +50,7 @@ The library builds and runs clean under AddressSanitizer and UndefinedBehaviorSa
 tests/test_compat_lz5_15.sh /path/to/lz5-1.5.0/programs/lz5 [corpus-dir]
 ```
 
-See [Compatibility](Compatibility).
+See [Compatibility and format](Compatibility-and-format).
 
 ## Other architectures
 
@@ -60,7 +60,7 @@ The tests are plain C and need no special setup.
 - **ARM64:** v1.5.1 and v1.5.2 pass all five tests on AArch64 Linux, as well as the
   LZ5 1.5.0 interop test. Cross-compile with
   `aarch64-linux-gnu-gcc -static` and run under `qemu-aarch64` or on real hardware.
-  This is how the decoder offset defect in [Safety fixes](Safety-Fixes) was found.
+  This is how the decoder offset defect in [Safety and robustness](Safety-and-robustness) was found.
 - **macOS:** CI runs the five tests, the LZ5 1.5.0 interop test and an ASan+UBSan
   build on Apple Silicon (`macos-latest`). macOS on Intel is not supported from v1.5.4
   on (v1.5.3 still has an Intel binary).

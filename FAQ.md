@@ -14,7 +14,7 @@ LZ5's format and API. A `.lz5` file is not a Lizard file.
 Yes: same header names, same functions, same `liblz5.so.1`. Rebuild or relink, and that is
 all. The only visible differences are different (smaller on the whole) output at levels 1-11
 and the safety fixes.
-See [Compatibility](Compatibility).
+See [Compatibility and format](Compatibility-and-format).
 
 **Will my old `.lz5` files still open?**
 Yes, both ways: lz5-ex reads 1.5.0's files and 1.5.0 reads lz5-ex's.
@@ -30,8 +30,11 @@ slowly. See [Benchmarks](Benchmarks).
 `-15` only when memory (about 1.1 GB) and time are no concern.
 
 **Are there new features planned?**
-No. v1.5.1 brought the compression and speed work, and v1.5.2 fixed levels 2-4 on mixed
-data; v1.5.3, v1.5.4 and later releases are maintenance: bug fixes, portability, and keeping compatibility with LZ5 1.5.0.
+No new compression work. v1.5.1 brought the compression and speed work, and v1.5.2 fixed
+levels 2-4 on mixed data; later releases are maintenance: bug fixes, portability and
+keeping compatibility with LZ5 1.5.0. The next version adds the common c-ex command line
+(`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`) and atomic file writes, without
+changing the format, the API or the existing options.
 
 **Where do I report a bug?**
 [GitHub issues](https://github.com/YadeWira/lz5-ex/issues). For a decoder or buffer issue,
