@@ -5,6 +5,7 @@ it writes is read by LZ5 1.5.0. The format did not change in any release of this
 
 | Version | Date | What changed | Format |
 | --- | --- | --- | --- |
+| [1.5.6](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.6) | 2026-12-03 | Command-line release: common c-ex commands (`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`), `-o`/`--output-dir`/limits/`--json`/presentation, atomic writes with refusal to overwrite the input, verification before publishing; directory input refused; MinGW stdout binary mode | unchanged |
 | [1.5.5](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.5) | 2026-11-10 | Levels 0-3 compress 2-6% faster on 64-bit builds (same output bytes); JCC-erratum mitigation on x86; two memory-safety bugs in the new order found by the release build and ASan | unchanged |
 | [1.5.4](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.4) | 2026-10-30 | Reused frame contexts no longer keep the first frame's HC level or stale tables; `blockSizeID` validation; `lz5 -m`/`-b` without a file; skippable frames from a pipe | unchanged |
 | [1.5.3](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.3) | 2026-10-17 | Ready-made binaries for seven systems (including macOS x86_64, dropped in 1.5.4) with `SHA256SUMS`; `test_cli.sh` covering every option, run in CI; MSVC x64/x86 fixes in the frame decoder; `-t` rejects non-LZ5 files; `null` output fixed | unchanged |
@@ -16,6 +17,6 @@ with `SHA256SUMS`. Download and verification instructions are in [Installing](In
 The full notes are in
 [NEWS](https://github.com/YadeWira/lz5-ex/blob/main/NEWS).
 
-The next release contains the maintenance work after 1.5.5: atomic file writes and the
-refusal to write over the input, plus the common c-ex command line (`a`, `x`, `t`,
-`list`, `info`, `bench`, `selftest`). No format or API change.
+1.5.6 is the release of the command-line work after 1.5.5: the common c-ex
+commands, atomic file writes and verification before publishing. It has no
+format, API or codec change.
