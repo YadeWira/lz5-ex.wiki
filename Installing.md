@@ -43,14 +43,20 @@ or DLL is needed.
 To put the tool on `PATH`, copy the executable somewhere in it, or build and run
 `make install` (see [Building](Building)).
 
-## No `selftest` yet
+## Self test
 
-The common c-ex `selftest` command arrives with the next version. Until then, the smoke
-test is a round trip:
+After installing, the binary can check itself:
 
 ```sh
-lz5 -9 file && lz5 -d -c file.lz5 | cmp - file
-lz5 -t file.lz5
+lz5 selftest
+```
+
+It runs in-memory block, HC and frame round trips and exits 0 when all of them match. A
+full smoke test with a file is:
+
+```sh
+lz5 a -9 file && lz5 x -c file.lz5 | cmp - file
+lz5 t file.lz5
 ```
 
 Building from source, with the full test suite, is described in [Building](Building).

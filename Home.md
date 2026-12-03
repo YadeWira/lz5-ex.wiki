@@ -53,5 +53,5 @@ leaves at most a temporary file, never a truncated `.lz5`.
 | [ultra-fast-lzma2](https://github.com/YadeWira/ultra-fast-lzma2) | fast LZMA2 library |
 | [FreeArc-ex](https://github.com/YadeWira/FreeArc-ex) | FreeArc archiver |
 
-The shared command line is described in the family standard; lz5-ex adopts it from the
-next version, keeping every existing flag and exit code.
+lz5-ex implements the shared c-ex command line (`a`, `x`, `t`, `list`, `info`, `bench`,
+`selftest`); every existing flag and exit code keeps working. See [Using lz5](Using-lz5).

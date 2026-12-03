@@ -32,9 +32,10 @@ Against zstd at a similar ratio, lz5-ex decompresses faster (1.32 GB/s at `-14` 
 **Are there new features planned?**
 No new compression work. v1.5.1 brought the compression and speed work, and v1.5.2 fixed
 levels 2-4 on mixed data; later releases are maintenance: bug fixes, portability and
-keeping compatibility with LZ5 1.5.0. The next version adds the common c-ex command line
-(`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`) and atomic file writes, without
-changing the format, the API or the existing options.
+keeping compatibility with LZ5 1.5.0. The common c-ex command line (`a`, `x`, `t`,
+`list`, `info`, `bench`, `selftest`), atomic file writes and verification before
+publishing are already in; they do not change the format, the API or the existing
+options.
 
 **Where do I report a bug?**
 [GitHub issues](https://github.com/YadeWira/lz5-ex/issues). For a decoder or buffer issue,
