@@ -11,6 +11,7 @@ make -C tests test
 | `test_decode_fuzz` | the safe decoder on 6400 damaged streams plus every 1- and 2-byte input and the empty input: it must reject or decode within its buffers |
 | `test_bound` | no level writes past `maxDstSize = LZ5_compressBound()` (2 MB of base64), each level still succeeds there, and tight buffers at every level and acceleration stay within bounds |
 | `test_destsize` | `LZ5_compress_destSize` stays within `targetDstSize` and its output decodes to the prefix it reports |
+| `test_frame_ctx` | reused and fresh frame contexts write the same bytes for every pair of levels, and `blockSizeID` 8-15 is rejected |
 
 All buffers are allocated at their exact size with canary bytes after them, so an
 overrun shows up even without a sanitizer.
@@ -57,11 +58,11 @@ See [Compatibility and format](Compatibility-and-format).
 The tests are plain C and need no special setup.
 
 - **32-bit x86:** build with `-m32`.
-- **ARM64:** v1.5.1 and v1.5.2 pass all five tests on AArch64 Linux, as well as the
+- **ARM64:** v1.5.1 and v1.5.2 pass the full suite (then five tests) on AArch64 Linux, as well as the
   LZ5 1.5.0 interop test. Cross-compile with
   `aarch64-linux-gnu-gcc -static` and run under `qemu-aarch64` or on real hardware.
   This is how the decoder offset defect in [Safety and robustness](Safety-and-robustness) was found.
-- **macOS:** CI runs the five tests, the LZ5 1.5.0 interop test and an ASan+UBSan
+- **macOS:** CI runs the six tests, the LZ5 1.5.0 interop test and an ASan+UBSan
   build on Apple Silicon (`macos-latest`). macOS on Intel is not supported from v1.5.4
   on (v1.5.3 still has an Intel binary).
 

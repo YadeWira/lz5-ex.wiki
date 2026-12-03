@@ -7,7 +7,8 @@ of an Intel Xeon E5-2697A v4 @ 2.60 GHz, 64-bit Linux, GCC 14.2.0.
 **Size** is the compressed size as a percentage of the original, so **lower is better**.
 Sizes are exact; speeds are single-thread figures from one shared machine (run-to-run
 noise of a few percent) and will be different on your hardware. Compare speeds within
-one table, not across tables.
+one table, not across tables: the tables below come from separate lzbench runs in
+November 2026, and the README reproduces the interleaved LZ5 1.5.0 comparison.
 
 ## lz5-ex against other compressors
 

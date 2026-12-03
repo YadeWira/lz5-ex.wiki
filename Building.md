@@ -5,13 +5,13 @@ Any C compiler with C99 support (gcc, clang, MSVC 2010+). On Linux, BSD or macOS
 ```sh
 git clone https://github.com/YadeWira/lz5-ex.git
 cd lz5-ex
-make                 # lib/liblz5.a, lib/liblz5.so and programs/lz5
+make all             # lib/liblz5.a, lib/liblz5.so and programs/lz5
 make -C tests test   # the regression suite
 ```
 
 Or download the release tarball from the [releases page](https://github.com/YadeWira/lz5-ex/releases)
-and run `make` in it; check it with the `.sha256` file that `make-release.sh` writes next
-to the tarball.
+and run `make all` in it; check it with the `.sha256` file that `make-release.sh` writes
+next to the tarball. (Plain `make` builds only the programs; `make all` adds the library.)
 
 ## Install
 

@@ -21,9 +21,9 @@ Yes, both ways: lz5-ex reads 1.5.0's files and 1.5.0 reads lz5-ex's.
 
 **How does it compare with LZ4 or zstd?**
 LZ5 sits between LZ4 and zstd. It compresses better than LZ4HC, and LZ4 decompresses
-about twice as fast. Against zstd at a similar ratio, lz5-ex decompresses faster (on the
-test machine, 1.2 GB/s at `-14` against 0.78 GB/s for zstd `-3`) but compresses much more
-slowly. See [Benchmarks](Benchmarks).
+about 2.7 times faster (3.6 GB/s against 1.3 GB/s at `-14` in the benchmark table).
+Against zstd at a similar ratio, lz5-ex decompresses faster (1.32 GB/s at `-14` against
+0.80 GB/s for zstd `-3`) but compresses much more slowly. See [Benchmarks](Benchmarks).
 
 **Which level should I use?**
 `-0` or `-4` for general use, `-9` to `-12` when you compress once and decompress often,

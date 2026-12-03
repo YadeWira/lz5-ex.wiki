@@ -2,8 +2,8 @@
 
 ## Release archives
 
-Every release from v1.5.3 on carries one executable per system, built and tested by CI
-before it is attached, plus a `SHA256SUMS` file:
+Every release from v1.5.3 on carries one executable per system, built and tested by the
+release workflow before it is attached, plus a `SHA256SUMS` file:
 
 | System | Archive |
 | --- | --- |
@@ -14,9 +14,10 @@ before it is attached, plus a `SHA256SUMS` file:
 | Windows x64 | `lz5-ex-<version>-windows-x64.zip` |
 | Windows x86 | `lz5-ex-<version>-windows-x86.zip` |
 
-Each archive holds the `lz5` executable (and `lz5.exe` on Windows), its man page, README,
-NEWS and the license files; no external dependencies. The same release also has the
-source tarball `lz5-<version>.tar.gz`.
+Each archive holds the `lz5` executable (and `lz5.exe` on Windows), README, NEWS and the
+license files; the Unix archives also carry the man page, and the Windows zip names the
+licenses `COPYING-programs.txt` and `LICENSE-lib.txt`. No external dependencies. The same
+release also has the source tarball `lz5-<version>.tar.gz`.
 
 ## Check and install
 
@@ -28,10 +29,12 @@ tar xzf lz5-ex-1.5.5-linux-x86_64.tar.gz
 lz5-ex-1.5.5-linux-x86_64/lz5 -V
 ```
 
-On macOS the downloaded binary is quarantined by Gatekeeper. After checking the hash:
+On macOS, check the hash with `shasum -a 256 -c --ignore-missing SHA256SUMS` (the GNU
+`sha256sum` is not installed by default), and the downloaded binary is quarantined by
+Gatekeeper. After checking it:
 
 ```sh
-xattr -d com.apple.quarantine lz5
+xattr -d com.apple.quarantine lz5-ex-1.5.5-macos-arm64/lz5
 ```
 
 On Windows, unzip the archive and run `lz5.exe` from `cmd.exe` or PowerShell; no runtime

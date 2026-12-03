@@ -10,8 +10,8 @@ is level 6 - only `LZ5_compress_default` gives you the `-0` of the command line.
 | :-- | :-- | :-- | --: | --: | --: |
 | 0 (default) | fast (`lz5.c`) | one hash probe per position, skips faster over incompressible data | 41.62% | 234 MB/s | 1118 MB/s |
 | 1 | `LZ5HC_fast` | accelerating step, 7-byte hash, 8K table | 53.42% | 583 MB/s | 1868 MB/s |
-| 2 | `LZ5HC_fast` | step 2, 6-byte hash, 8K table (1.5.0's parameters) | 48.29% | 454 MB/s | 1581 MB/s |
-| 3 | `LZ5HC_fast` | 5-byte hash, 8K table (1.5.0's parameters) | 44.76% | 346 MB/s | 1527 MB/s |
+| 2 | `LZ5HC_fast` | step 2, 6-byte hash, 8K table (back to 1.5.0's parameters in 1.5.2) | 48.29% | 454 MB/s | 1581 MB/s |
+| 3 | `LZ5HC_fast` | 5-byte hash, 8K table (back to 1.5.0's parameters in 1.5.2) | 44.76% | 346 MB/s | 1527 MB/s |
 | 4 | `LZ5HC_price_fast` | price-based choice between a few candidates | 39.80% | 189 MB/s | 1257 MB/s |
 | 5 | `LZ5HC_price_fast` | as 4, larger hash table | 39.11% | 148 MB/s | 1186 MB/s |
 | 6-10 | `LZ5HC_lowest_price` | hash chains, lazy price-based parsing; deeper search per level | 37.05 - 33.45% | 55 - 21 MB/s | ~1260 MB/s |

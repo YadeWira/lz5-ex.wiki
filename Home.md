@@ -44,7 +44,7 @@ leaves at most a temporary file, never a truncated `.lz5`.
 
 | Project | What it is |
 | --- | --- |
-| [bcm-ex](https://github.com/YadeWira/bcm-ex) | BWT compressor, read of BCM 1.x, two new models |
+| [bcm-ex](https://github.com/YadeWira/bcm-ex) | BWT compressor, reads BCM 1.x, two new models |
 | [heatshrink-ex](https://github.com/YadeWira/heatshrink-ex) | tiny LZSS codec for embedded systems |
 | [lizard-ex](https://github.com/YadeWira/lizard-ex) | LZ5's successor format, kept and extended |
 | **lz5-ex** | LZ5 1.5.x format and API, kept and made faster |

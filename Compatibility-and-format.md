@@ -29,12 +29,15 @@ with LZ5 1.5.0.** Compatibility means interoperability, not identical bytes.
 
 ## The formats
 
-- **Block format.** A sequence of blocks, each a 4-byte header (literals length, match
-  length and the following distance) plus literals and matches. Unchanged since LZ5 1.5.0.
-- **Frame format.** A frame header (magic, flags, optional original size, optional
-  dictionary ID), blocks of 64 KB to 256 MB, and an optional 4-byte XXH32 content checksum,
-  stored by default by the command line tool. Frames can be concatenated and skippable
-  frames are skipped. The `.lz5` files lz5 writes are this format.
+- **Block format.** A compressed block is a series of sequences: each starts with a
+  1-byte token (flag, literal length, match length), followed by the literals and the
+  match offset (10, 16 or 24 bits, or the previous offset), with extension bytes for long
+  lengths. Unchanged since LZ5 1.5.0.
+- **Frame format.** A frame starts with a magic number and a descriptor (FLG, BD,
+  optional Content Size, HC), then blocks of 64 KB to 256 MB, and an optional 4-byte
+  XXH32 content checksum, stored by default by the command line tool. Frames can be
+  concatenated and skippable frames are skipped. The `.lz5` files lz5 writes are this
+  format.
 - **Limits.** Original size is a 64-bit field, stored only with `--content-size`; without
   it the decoder discovers the size as it decodes. Maximum block size is set by the frame
   header (256 MB); the decoder refuses anything larger than its configured maximum.
@@ -57,8 +60,9 @@ tests/test_compat_lz5_15.sh /path/to/lz5-1.5.0/programs/lz5 [corpus-dir]
 ```
 
 It fails on any interoperability error; byte identity is reported for information only.
-The release builds also check 32-bit and 64-bit streams in both directions, and CI runs
-the interop script on every push.
+The local suite also checks 32-bit and 64-bit streams in both directions
+(`make -C programs test-interop-32-64`); CI runs the interop script against a real
+LZ5 1.5.0 build on macOS.
 
 ## Relationship to Lizard
 

@@ -9,9 +9,11 @@ The 32-bit build (`lz5_32`) takes the same options.
 lz5 [options] [input [output]]
 ```
 
-With one name the output is derived (`file` → `file.lz5`, `file.lz5` → `file`); with two,
-the second is the exact output path. `-` (or `stdin`/`stdout`) selects standard input or
-output; with no name lz5 reads stdin and writes stdout.
+With one name an output file is derived only when standard output is a terminal (`file` →
+`file.lz5`, `file.lz5` → `file`); when stdout is redirected or piped, the data goes to
+stdout instead. With two names, the second is the exact output path. `-` (or
+`stdin`/`stdout`) selects standard input or output; with no name lz5 reads stdin and
+writes stdout.
 
 ```sh
 lz5 -9 file                  # file.lz5
@@ -55,8 +57,9 @@ rejects anything that is not an LZ5 frame.
   synced and renamed into place. An interrupted or failed run leaves at most a
   `<output>.tmp.XXXXXX`, never a truncated final file; the temporary is removed on a
   signal. With `-c`/stdout there is no temporary and no rename.
-- Without `-f` an existing output is kept: lz5 asks in a terminal, and refuses otherwise.
-  With `-f` it is replaced only after the new output was written successfully.
+- Without `-f` an existing output is kept: lz5 asks only when stdin is a terminal, and
+  refuses otherwise (exit 11). With `-f` it is replaced only after the new output was
+  written successfully.
 - A broken pipe ends with signal 13 (status 141).
 
 ## Exit status
@@ -71,6 +74,6 @@ Codes 11-75 are the numbers the existing modes have always used and are kept for
 compatibility. The reference with the full list is
 [doc/CLI.md](https://github.com/YadeWira/lz5-ex/blob/main/doc/CLI.md).
 
-The common c-ex commands (`a`, `x`, `list`, `info`, `bench`, `selftest`, `--version`
-long form) arrive with the next version; they will be aliases and additions, not
-replacements, and will not change the codes above.
+The common c-ex commands (`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`) arrive with
+the next version; they will be aliases and additions, not replacements, and will not
+change the codes above. `--version` and `--decompress`/`--compress` already work.
