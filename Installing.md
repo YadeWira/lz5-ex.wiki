@@ -25,8 +25,8 @@ Download the archive and `SHA256SUMS` into the same directory, then:
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
-tar xzf lz5-ex-1.5.6-linux-x86_64.tar.gz
-lz5-ex-1.5.6-linux-x86_64/lz5 -V
+tar xzf lz5-ex-1.5.7-linux-x86_64.tar.gz
+lz5-ex-1.5.7-linux-x86_64/lz5 -V
 ```
 
 On macOS, check the hash with `shasum -a 256 -c --ignore-missing SHA256SUMS` (the GNU
@@ -34,7 +34,7 @@ On macOS, check the hash with `shasum -a 256 -c --ignore-missing SHA256SUMS` (th
 Gatekeeper. After checking it:
 
 ```sh
-xattr -d com.apple.quarantine lz5-ex-1.5.6-macos-arm64/lz5
+xattr -d com.apple.quarantine lz5-ex-1.5.7-macos-arm64/lz5
 ```
 
 On Windows, unzip the archive and run `lz5.exe` from `cmd.exe` or PowerShell; no runtime

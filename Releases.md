@@ -5,6 +5,7 @@ it writes is read by LZ5 1.5.0. The format did not change in any release of this
 
 | Version | Date | What changed | Format |
 | --- | --- | --- | --- |
+| [1.5.7](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.7) | 2026-12-23 | Correctness and safety release: `t` never writes, decode limits on every frame, skippable frames in a loop, temporaries that Ctrl+C/Ctrl+Break remove, outputs never replaced without `-f`, symlink destinations, c-ex progress and `lz5: ` prefix; the block decoders reject offset 0 and out-of-range matches, `LZ5F_compressEnd()` and `LZ5F_decompress()` fixes | unchanged |
 | [1.5.6](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.6) | 2026-12-03 | Command-line release: common c-ex commands (`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`), `-o`/`--output-dir`/limits/`--json`/presentation, atomic writes with refusal to overwrite the input, verification before publishing; directory input refused; MinGW stdout binary mode | unchanged |
 | [1.5.5](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.5) | 2026-11-10 | Levels 0-3 compress 2-6% faster on 64-bit builds (same output bytes); JCC-erratum mitigation on x86; two memory-safety bugs in the new order found by the release build and ASan | unchanged |
 | [1.5.4](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.4) | 2026-10-30 | Reused frame contexts no longer keep the first frame's HC level or stale tables; `blockSizeID` validation; `lz5 -m`/`-b` without a file; skippable frames from a pipe | unchanged |
@@ -17,6 +18,7 @@ with `SHA256SUMS`. Download and verification instructions are in [Installing](In
 The full notes are in
 [NEWS](https://github.com/YadeWira/lz5-ex/blob/main/NEWS).
 
-1.5.6 is the release of the command-line work after 1.5.5: the common c-ex
-commands, atomic file writes and verification before publishing. It has no
-format, API or codec change.
+1.5.7 is a correctness and safety release: it corrects what the tests found wrong
+in the command line of 1.5.6 (a test that wrote, limits checked only on the first
+frame, temporaries a signal could leave behind) and the block decoders reject
+matches that reach outside their buffers. It has no format, API or codec change.
