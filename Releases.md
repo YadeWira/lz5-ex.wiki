@@ -5,6 +5,7 @@ it writes is read by LZ5 1.5.0. The format did not change in any release of this
 
 | Version | Date | What changed | Format |
 | --- | --- | --- | --- |
+| [1.5.8](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.8) | 2026-12-23 | Crash fix: on 32-bit builds the level 0 compressor could crash when the input lay below the 4 MB address (32-bit Windows). Inherited from LZ5 1.5.0; **upgrade any 32-bit build** | unchanged |
 | [1.5.7](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.7) | 2026-12-23 | Correctness and safety release: `t` never writes, decode limits on every frame, skippable frames in a loop, temporaries that Ctrl+C/Ctrl+Break remove, outputs never replaced without `-f`, symlink destinations, c-ex progress and `lz5: ` prefix; the block decoders reject offset 0 and out-of-range matches, `LZ5F_compressEnd()` and `LZ5F_decompress()` fixes | unchanged |
 | [1.5.6](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.6) | 2026-12-03 | Command-line release: common c-ex commands (`a`, `x`, `t`, `list`, `info`, `bench`, `selftest`), `-o`/`--output-dir`/limits/`--json`/presentation, atomic writes with refusal to overwrite the input, verification before publishing; directory input refused; MinGW stdout binary mode | unchanged |
 | [1.5.5](https://github.com/YadeWira/lz5-ex/releases/tag/v1.5.5) | 2026-11-10 | Levels 0-3 compress 2-6% faster on 64-bit builds (same output bytes); JCC-erratum mitigation on x86; two memory-safety bugs in the new order found by the release build and ASan | unchanged |
